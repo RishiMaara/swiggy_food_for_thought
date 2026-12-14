@@ -1,0 +1,11 @@
+{
+  "name": "swiggy-campussync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "node server/index.mjs",
+    "build": "npm --prefix webapp run build",
+    "start": "node server/index.mjs"
+  }
+}
