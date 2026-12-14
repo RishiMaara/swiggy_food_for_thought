@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swiggy CampusSync — Food for Thought 2.0 (5-Slide Business Case)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #10131e;
+        color: #171a29;
+        padding: 20px;
+      }
+      code,
+      .mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+      .toolbar {
+        max-width: 1120px;
+        margin: 0 auto 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #1b2032;
+        border: 1px solid #2d354d;
+        border-radius: 14px;
+        padding: 12px 18px;
+        color: #e2e8f0;
+        font-size: 12.5px;
+      }
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .btn {
+        border: none;
+        padding: 8px 14px;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn-primary {
+        background: #fc8019;
+        color: #fff;
+      }
+      .btn-secondary {
+        background: #2b334b;
+        color: #f8fafc;
+      }
+      .btn-emerald {
+        background: #059669;
+        color: #fff;
+      }
+      [contenteditable='true'] {
+        outline: 1.5px dashed #fc8019;
+        border-radius: 4px;
+        padding: 0 3px;
+      }
+      .slide {
+        width: 1120px;
+        height: 630px;
+        margin: 0 auto 26px;
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 30px 38px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        position: relative;
+        overflow: hidden;
+      }
+      .slide-top-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #fc8019 0%, #7c3aed 55%, #059669 100%);
+      }
+      .slide-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1.5px solid #e2e8f0;
+        padding-bottom: 11px;
+      }
+      .kicker {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #fc8019;
+      }
+      .title {
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.22;
+        margin-top: 3px;
+        max-width: 920px;
+        color: #171a29;
+      }
+      .slide-num {
+        font-size: 11px;
+        font-weight: 800;
+        background: #fff7f0;
+        color: #fc8019;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid #fed7aa;
+        white-space: nowrap;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .grid-12 {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 16px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 13px 15px;
+      }
+      .card.accent {
+        background: #fff7f0;
+        border-color: #fdba74;
+      }
+      .card.dark {
+        background: #171a29;
+        border-color: #171a29;
+        color: #f8fafc;
+      }
+      .card.purple {
+        background: #faf5ff;
+        border-color: #d8b4fe;
+      }
+      .card.emerald {
+        background: #ecfdf5;
+        border-color: #6ee7b7;
+      }
+      .card h3 {
+        font-size: 13px;
+        font-weight: 800;
+        margin-bottom: 5px;
+        color: #171a29;
+      }
+      .card.dark h3 {
+        color: #fff;
+      }
+      .card p,
+      .card li {
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: #475569;
+      }
+      .card.dark p,
+      .card.dark li {
+        color: #cbd5e1;
+      }
+      .card ul {
+        padding-left: 15px;
+      }
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 11px;
+      }
+      .stat {
+        background: #171a29;
+        color: #fff;
+        border-radius: 11px;
+        padding: 11px 13px;
+      }
+      .stat .val {
+        font-size: 20px;
+        font-weight: 800;
+        color: #fc8019;
+      }
+      .stat .lbl {
+        font-size: 10.5px;
+        color: #cbd5e1;
+        margin-top: 2px;
+        line-height: 1.3;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11.5px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8.5px 10px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      th {
+        background: #f1f5f9;
+        font-weight: 800;
+        color: #171a29;
+      }
+      .pill {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .pill-orange {
+        background: #ffedd5;
+        color: #c2410c;
+      }
+      .pill-emerald {
+        background: #d1fae5;
+        color: #047857;
+      }
+      .pill-purple {
+        background: #ede9fe;
+        color: #6d28d9;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10.5px;
+        color: #94a3b8;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 8px;
+      }
+      @media print {
+        @page {
+          size: 1120px 630px;
+          margin: 0;
+        }
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        .toolbar {
+          display: none;
+        }
+        .slide {
+          margin: 0;
+          border-radius: 0;
+          box-shadow: none;
+          page-break-after: always;
+        }
+        [contenteditable='true'] {
+          outline: none;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <div>
+        <strong>Swiggy CampusSync — 5-Slide Executive Case Deck</strong>
+        <span id="syncStatus" style="margin-left: 10px; color: #94a3b8">
+          Replace bracketed [CAMPUS_DATA] metrics with your verified survey results before export.
+        </span>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-emerald" onclick="syncFromBackend()">Sync Live Campus Poll</button>
+        <button class="btn btn-secondary" onclick="toggleEdit()">Toggle Inline Edit</button>
+        <button class="btn btn-primary" onclick="window.print()">Export 5-Slide PDF</button>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 1 ==================== -->
+    <section class="slide">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Slide 1 • Campus Insight &amp; Primary Validation</div>
+          <h1 class="title">
+            Swiggy captures campus splurges, not daily habits—solo fee markups trigger Day-18
+            churn while Food &amp; Dineout ignore synchronized college clocks.
+          </h1>
+        </div>
+        <div class="slide-num">1 / 5</div>
+      </div>
+
+      <div class="grid-12">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div class="card accent">
+            <h3>1. The Allowance &amp; Checkout-Fee Cliff (Swiggy Food)</h3>
+            <p>
+              A ₹155 solo craving inflates <strong>~43–52%</strong> at checkout (+₹42 delivery/platform
+              + ₹16 packaging + GST = ₹221). Allowance-capped students abandon small carts and churn
+              offline to street tapris after <strong>Day 15–18</strong>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>2. Idle-Window &amp; Coordination Paralysis (Dineout vs. Food)</h3>
+            <p>
+              Lectures end together at 1 PM &amp; 5 PM. Campus-belt Dineout partners sit
+              <strong>60%+ empty from 2:00–5:30 PM</strong>, yet student squads spend 20–30 mins
+              debating veg/budget constraints on WhatsApp—and skip Dineout altogether.
+            </p>
+          </div>
+          <div class="card">
+            <h3>3. Siloed Architecture (Even Across Swiggy MCP)</h3>
+            <p>
+              Students think in <em>constraints</em> (&ldquo;5 friends, 4:15 PM, ₹175/head, 2 veg&rdquo;),
+              not app tabs. Swiggy&apos;s MCP servers (<code>food</code>, <code>dineout</code>,
+              <code>im</code>) keep sessions isolated, hiding cheaper cross-domain routes.
+            </p>
+          </div>
+        </div>
+
+        <!-- SVG Chart: Allowance Spend Cliff + Checkout Markup -->
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between">
+          <div>
+            <div class="kicker">The Structural Mismatch (Illustrative Campus Curve)</div>
+            <h3 style="margin-top: 2px">Monthly Spend vs. Off-Peak Dineout Gap</h3>
+          </div>
+          <svg viewBox="0 0 400 185" width="100%" height="175">
+            <!-- Axes -->
+            <line x1="36" y1="15" x2="36" y2="150" stroke="#CBD5E1" stroke-width="1.5" />
+            <line x1="36" y1="150" x2="385" y2="150" stroke="#CBD5E1" stroke-width="1.5" />
+            <!-- Day 18 Cliff Band -->
+            <rect x="235" y="18" width="145" height="132" fill="#FEF2F2" rx="6" />
+            <text x="307" y="33" font-size="9" font-weight="700" fill="#DC2626" text-anchor="middle">
+              DAY 18–30 OFFLINE CHURN
+            </text>
+            <!-- Student Allowance Spend Curve -->
+            <path
+              d="M 42 36 Q 130 42, 210 92 T 375 138"
+              fill="none"
+              stroke="#FC8019"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+            <!-- CampusSync Retained Curve -->
+            <path
+              d="M 210 92 Q 285 88, 375 80"
+              fill="none"
+              stroke="#059669"
+              stroke-width="3"
+              stroke-dasharray="5 4"
+            />
+            <circle cx="210" cy="92" r="4.5" fill="#171A29" />
+            <text x="120" y="30" font-size="9.5" font-weight="700" fill="#FC8019">
+              Week 1–2 Feast (High AOV)
+            </text>
+            <text x="295" y="72" font-size="9.5" font-weight="700" fill="#059669" text-anchor="middle">
+              CampusSync Retention
+            </text>
+            <text x="295" y="132" font-size="9" font-weight="600" fill="#991B1B" text-anchor="middle">
+              Tapri / Cart Abandonment
+            </text>
+            <!-- X labels -->
+            <text x="45" y="166" font-size="9" fill="#64748B">Day 1</text>
+            <text x="200" y="166" font-size="9" fill="#64748B">Day 15</text>
+            <text x="352" y="166" font-size="9" fill="#64748B">Day 30</text>
+          </svg>
+          <p style="font-size: 10.5px; color: #64748B">
+            <strong>Local Partner Validation:</strong>
+            <span class="editable">[CAMPUS_DATA: 2 campus cafes confirmed 60%+ empty tables 2:30–5:30 PM]</span>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="kicker" style="margin-bottom: 6px">
+          Primary Campus Research — Survey &amp; 48-Hr Live Concept Test (n =
+          <span id="stat-n" class="editable">[CAMPUS_DATA: 14+]</span> Students)
+        </div>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="val" id="stat-abandoned"><span class="editable">[__%]</span></div>
+            <div class="lbl">Abandoned &lt;₹200 Swiggy cart due to checkout fees</div>
+          </div>
+          <div class="stat">
+            <div class="val" id="stat-monthend"><span class="editable">[__%]</span></div>
+            <div class="lbl">Cut outside ordering sharply after Day 15–18</div>
+          </div>
+          <div class="stat">
+            <div class="val" id="stat-dineout"><span class="editable">[__%]</span></div>
+            <div class="lbl">Chose ₹164 Dineout Shift over ₹221 Delivery in live test</div>
+          </div>
+          <div class="stat">
+            <div class="val" id="stat-batch"><span class="editable">[__%]</span></div>
+            <div class="lbl">Opted for 15-min Hostel Gate Batch to slash fees to ₹11</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Swiggy Food for Thought 2.0 • Swiggy CampusSync</span>
+        <span>Slide 1: Structural Paradox + Campus Validation</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2 ==================== -->
+    <section class="slide">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Slide 2 • Proposed Solution (Swiggy CampusSync)</div>
+          <h1 class="title">
+            A constraint-first AI orchestrator built on Swiggy MCP that unifies Food, Dineout &amp;
+            Instamart into profitable daily campus routing.
+          </h1>
+        </div>
+        <div class="slide-num">2 / 5</div>
+      </div>
+
+      <!-- Visual MCP Architecture Flow SVG -->
+      <div class="card dark" style="padding: 12px 16px">
+        <svg viewBox="0 0 1010 135" width="100%" height="125">
+          <!-- Input Box -->
+          <rect x="6" y="18" width="225" height="98" rx="12" fill="#23283D" stroke="#475569" />
+          <text x="20" y="40" font-size="10" font-weight="800" fill="#FC8019">1. ONE CAMPUS INTENT</text>
+          <text x="20" y="60" font-size="11" font-weight="700" fill="#FFFFFF">
+            &ldquo;5 friends, 4:15 PM post-lab,
+          </text>
+          <text x="20" y="76" font-size="11" font-weight="700" fill="#FFFFFF">
+            ₹175/head max, 2 pure-veg,
+          </text>
+          <text x="20" y="92" font-size="11" font-weight="700" fill="#FFFFFF">
+            near Gate 2&rdquo; + Allowance State
+          </text>
+
+          <line x1="234" y1="67" x2="275" y2="67" stroke="#FC8019" stroke-width="2.5" />
+          <polygon points="275,62 285,67 275,72" fill="#FC8019" />
+
+          <!-- Orchestrator Box -->
+          <rect x="288" y="12" width="205" height="110" rx="12" fill="#FC8019" />
+          <text x="390" y="38" font-size="10.5" font-weight="800" fill="#FFF7ED" text-anchor="middle">
+            2. CAMPUSSYNC ENGINE
+          </text>
+          <text x="390" y="58" font-size="12" font-weight="800" fill="#171A29" text-anchor="middle">
+            Cross-Domain MCP Bridge
+          </text>
+          <text x="390" y="77" font-size="10" font-weight="600" fill="#171A29" text-anchor="middle">
+            Parallel JSON-RPC 2.0 Calls
+          </text>
+          <text x="390" y="94" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+            True All-In Per-Head Ranker
+          </text>
+          <text x="390" y="109" font-size="9.5" font-weight="600" fill="#FFF7ED" text-anchor="middle">
+            OAuth 2.1 PKCE • Student Rewards
+          </text>
+
+          <!-- Parallel Connectors -->
+          <path d="M 495 45 L 540 28 M 495 67 L 540 67 M 495 90 L 540 106" stroke="#94A3B8" stroke-width="2" />
+
+          <!-- 3 MCP Servers -->
+          <rect x="544" y="8" width="215" height="36" rx="8" fill="#3B0764" stroke="#A855F7" />
+          <text x="556" y="24" font-size="10" font-weight="800" fill="#E9D5FF">mcp.swiggy.com/dineout</text>
+          <text x="556" y="37" font-size="9" fill="#D8B4FE">search_restaurants_dineout • book_table</text>
+
+          <rect x="544" y="49" width="215" height="36" rx="8" fill="#431407" stroke="#FC8019" />
+          <text x="556" y="65" font-size="10" font-weight="800" fill="#FED7AA">mcp.swiggy.com/food</text>
+          <text x="556" y="78" font-size="9" fill="#FDBA74">get_addresses • search_restaurants • update_food_cart</text>
+
+          <rect x="544" y="90" width="215" height="36" rx="8" fill="#0C4A6E" stroke="#38BDF8" />
+          <text x="556" y="106" font-size="10" font-weight="800" fill="#BAE6FD">mcp.swiggy.com/im</text>
+          <text x="556" y="119" font-size="9" fill="#7DD3FC">search_products • update_cart (10-min Dorm)</text>
+
+          <path d="M 762 28 L 795 55 M 762 67 L 795 67 M 762 106 L 795 79" stroke="#10B981" stroke-width="2" />
+
+          <!-- Output Action -->
+          <rect x="798" y="16" width="206" height="102" rx="12" fill="#064E3B" stroke="#34D399" />
+          <text x="812" y="38" font-size="10" font-weight="800" fill="#6EE7B7">3. INSTANT SQUAD LOCK</text>
+          <text x="812" y="57" font-size="11" font-weight="700" fill="#FFFFFF">Guaranteed ₹/Head Cap</text>
+          <text x="812" y="74" font-size="10.5" fill="#D1FAE5">• Off-Peak Table OR Gate Wave</text>
+          <text x="812" y="90" font-size="10.5" fill="#D1FAE5">• Shareable Squad Room Link</text>
+          <text x="812" y="106" font-size="10.5" fill="#D1FAE5">• 1-Tap UPI Split Ledger</text>
+        </svg>
+      </div>
+
+      <div class="grid-3">
+        <div class="card purple">
+          <span class="pill pill-purple">Route A • 2:00–5:30 PM</span>
+          <h3 style="margin-top: 6px">Off-Peak Dineout Shift</h3>
+          <p>
+            Nudges afternoon student groups into idle campus-belt tables via
+            <code>book_table</code>. Guaranteed all-in cap (₹164/head vs. ₹221 solo delivery).
+            <strong>₹0 rider cost, ₹0 packaging waste.</strong>
+          </p>
+        </div>
+        <div class="card accent">
+          <span class="pill pill-orange">Route B • Late-Night / Post-Mess</span>
+          <h3 style="margin-top: 6px">Hostel-Gate Micro-Batch</h3>
+          <p>
+            Pools 4–5 orders into a rolling 15-min Hostel Gate wave via
+            <code>update_food_cart</code>. Delivery/platform markup drops from ₹55 to
+            <strong>₹11/student</strong> with 1 single gate drop.
+          </p>
+        </div>
+        <div class="card emerald">
+          <span class="pill pill-emerald">Route C • Day 18–30 Retention</span>
+          <h3 style="margin-top: 6px">Month-End Guardrail Mode</h3>
+          <p>
+            Tracks self-set allowance; auto-activates Stretch Mode after Day 18 to surface ₹99–₹120
+            combos &amp; 10-min Instamart Dorm Packs (<code>update_cart</code>), blocking tapri
+            churn.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Swiggy Food for Thought 2.0 • Swiggy CampusSync</span>
+        <span>Slide 2: Built Natively on Swiggy MCP + Student Rewards</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3 ==================== -->
+    <section class="slide">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Slide 3 • User Journey &amp; Four-Sided Ecosystem Flywheel</div>
+          <h1 class="title">
+            A 45-second student journey that eliminates WhatsApp chaos while simultaneously filling
+            empty afternoon cafe seats and tripling rider gate drop density.
+          </h1>
+        </div>
+        <div class="slide-num">3 / 5</div>
+      </div>
+
+      <!-- 4-Step Student Journey Strip -->
+      <div class="grid-4">
+        <div class="card accent">
+          <div class="kicker">Step 1 (10 sec)</div>
+          <h3>Constraint Input</h3>
+          <p>Set squad size, max ₹/head, pure-veg count &amp; hostel gate inside Student Rewards.</p>
+        </div>
+        <div class="card purple">
+          <div class="kicker">Step 2 (1 sec)</div>
+          <h3>Parallel MCP Rank</h3>
+          <p>Compares Off-Peak Dineout vs. Live Gate Batch vs. Instamart Dorm Pack all-in.</p>
+        </div>
+        <div class="card emerald">
+          <div class="kicker">Step 3 (15 sec)</div>
+          <h3>Customize &amp; Lock</h3>
+          <p>Pick Veg/Non-Veg dishes &amp; fire <code>book_table</code> or <code>update_food_cart</code>.</p>
+        </div>
+        <div class="card dark">
+          <div class="kicker">Step 4 (15 sec)</div>
+          <h3>Live UPI Squad Room</h3>
+          <p>Share 1 link; friends pay shares via UPI; partner receives 1 settled order.</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 17%">Ecosystem Actor</th>
+            <th style="width: 28%">Today&apos;s Friction</th>
+            <th style="width: 32%">CampusSync Experience</th>
+            <th style="width: 23%">Quantified Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>College Students</strong></td>
+            <td>25-min WhatsApp debate; 48% fee markup; Splitwise chasing; Day-18 churn</td>
+            <td>All-in ₹/head transparency + 1-tap table/batch lock + instant UPI split room</td>
+            <td><strong>30–40%</strong> lower cost; &lt;45s group consensus</td>
+          </tr>
+          <tr>
+            <td><strong>Dineout Partners</strong></td>
+            <td>60–75% idle tables (2–5:30 PM); packaging &amp; aggregator fees kill low-AOV margin</td>
+            <td>Toggle live Off-Peak Flash slots to attract pre-booked 4–8 pax student squads</td>
+            <td><strong>+38 pt</strong> afternoon fill; ₹0 packaging cost</td>
+          </tr>
+          <tr>
+            <td><strong>Delivery Partners</strong></td>
+            <td>8–15 min unpaid waiting at campus gates per solo order (~1.4 orders/hr)</td>
+            <td>Single-stop 15-min Gate Micro-Batch delivers up to 5 orders in one gate drop</td>
+            <td><strong>~3x</strong> drop density (~4.2 orders/hr)</td>
+          </tr>
+          <tr>
+            <td><strong>Swiggy Platform</strong></td>
+            <td>Siloed Food/Dineout tabs; margin bleed on ₹150 solo discount coupons</td>
+            <td>Cross-domain MCP router shifts low-margin solo demand into profitable channels</td>
+            <td>Sustained Week 3–4 MAU; zero subsidy burn</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="footer">
+        <span>Swiggy Food for Thought 2.0 • Swiggy CampusSync</span>
+        <span>Slide 3: End-to-End Experience Across All 4 Stakeholders</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Slide 4 • Business Impact, Unit Economics &amp; Sensitivity</div>
+          <h1 class="title">
+            Demand-shaping replaces cash burn: shifting solo orders to ₹0-rider Dineout tables &amp;
+            5-order gate batches flips campus tickets contribution-positive.
+          </h1>
+        </div>
+        <div class="slide-num">4 / 5</div>
+      </div>
+
+      <div class="grid-2">
+        <!-- SVG Stacked Cost Bar Chart -->
+        <div class="card">
+          <div class="kicker">Per-Student All-In Price &amp; Fulfillment Shift</div>
+          <h3>Solo Delivery Trap vs. CampusSync Routes</h3>
+          <svg viewBox="0 0 460 190" width="100%" height="182">
+            <!-- Solo Bar -->
+            <text x="15" y="42" font-size="10.5" font-weight="800" fill="#171A29">Solo Food</text>
+            <text x="15" y="55" font-size="9" fill="#64748B">(Baseline)</text>
+            <rect x="110" y="28" width="165" height="28" rx="4" fill="#94A3B8" />
+            <rect x="277" y="28" width="68" height="28" rx="4" fill="#EF4444" />
+            <text x="192" y="46" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle">Base+GST ₹163</text>
+            <text x="311" y="46" font-size="9.5" font-weight="700" fill="#FFF" text-anchor="middle">Fees ₹58</text>
+            <text x="355" y="46" font-size="11.5" font-extrabold" fill="#DC2626">₹221</text>
+
+            <!-- Dineout Shift Bar -->
+            <text x="15" y="96" font-size="10.5" font-weight="800" fill="#6D28D9">Off-Peak</text>
+            <text x="15" y="109" font-size="9" fill="#6D28D9">Dineout</text>
+            <rect x="110" y="82" width="175" height="28" rx="4" fill="#7C3AED" />
+            <text x="197" y="100" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle">Net Menu+GST ₹144 (₹0 Fees)</text>
+            <text x="295" y="100" font-size="11.5" font-extrabold" fill="#6D28D9">₹144 (Save ₹77)</text>
+
+            <!-- Gate Batch Bar -->
+            <text x="15" y="150" font-size="10.5" font-weight="800" fill="#C2410C">Gate Batch</text>
+            <text x="15" y="163" font-size="9" fill="#C2410C">(5 Orders)</text>
+            <rect x="110" y="136" width="145" height="28" rx="4" fill="#FC8019" />
+            <rect x="257" y="136" width="24" height="28" rx="4" fill="#059669" />
+            <text x="182" y="154" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle">Menu-Rewards ₹137</text>
+            <text x="269" y="154" font-size="8.5" font-weight="700" fill="#FFF" text-anchor="middle">₹19</text>
+            <text x="290" y="154" font-size="11.5" font-extrabold" fill="#047857">₹156 (Save ₹65)</text>
+          </svg>
+          <p style="font-size: 10.5px; color: #475569">
+            <strong>Break-Even Sensitivity:</strong> Gate Batches break even at
+            <strong>3 orders/wave</strong> (₹18/student); at 5 orders/wave, rider cost/order drops
+            <strong>~60%</strong>.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 11px">
+          <div class="card accent">
+            <h3>Illustrative Year-1 Scale Impact (25 Campuses)</h3>
+            <ul>
+              <li>
+                <strong>Cohort:</strong> 25 campuses × 2,500 Student Rewards users =
+                <strong>62,500 verified students</strong>.
+              </li>
+              <li>
+                <strong>Frequency &amp; Retention Lift:</strong> +2.4 retained/shifted txns per
+                student/month = <strong>1.5 lakh monthly txns</strong>.
+              </li>
+              <li>
+                <strong>Contribution Margin Delta:</strong> At ₹24 blended lift/txn (rider cost
+                avoided + Dineout commission), unlocks <strong>~₹36L/mo (~₹4.3 Cr/yr)</strong>.
+              </li>
+              <li>
+                <strong>Dineout Funnel:</strong> Projected <strong>2.8x</strong> student Dineout
+                adoption via 2–5:30 PM MCP nudges.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card emerald">
+            <h3>Why Swiggy Wins Structurally (Moat)</h3>
+            <p>
+              Only Swiggy owns <strong>Food + Dineout + Instamart + Student Rewards + Open MCP
+              Infrastructure</strong> together. Competitors lack an integrated quick-commerce +
+              table-reservation + food-delivery campus flywheel.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Swiggy Food for Thought 2.0 • Swiggy CampusSync</span>
+        <span>Slide 4: Contribution-Positive Economics (Illustrative Model)</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5 ==================== -->
+    <section class="slide">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Slide 5 • Execution Plan, Cost, Risks &amp; North-Star Metrics</div>
+          <h1 class="title">
+            Zero-hardware 8-week pilot around 1 anchor campus + 15 partners, scaling across India
+            on existing Student Rewards &amp; MCP rails.
+          </h1>
+        </div>
+        <div class="slide-num">5 / 5</div>
+      </div>
+
+      <!-- Visual 3-Phase Roadmap -->
+      <div class="card" style="padding: 12px 15px">
+        <div class="kicker" style="margin-bottom: 6px">Phased Rollout Timeline (Zero Hardware Capex)</div>
+        <div class="grid-3">
+          <div style="border-left: 4px solid #fc8019; padding-left: 10px">
+            <strong style="font-size: 12px">Weeks 1–4 • Anchor Campus Pilot</strong>
+            <p style="font-size: 11px; color: #475569; margin-top: 2px">
+              1 residential campus + 15 Dineout/Food partners (&lt;1.5 km). Launch 2–5:30 PM Off-Peak
+              slots &amp; 2 nightly Hostel Gate Batch waves.
+            </p>
+          </div>
+          <div style="border-left: 4px solid #7c3aed; padding-left: 10px">
+            <strong style="font-size: 12px">Weeks 5–8 • MCP + UPI Split Cluster</strong>
+            <p style="font-size: 11px; color: #475569; margin-top: 2px">
+              Enable Constraint Bar, Allowance Guardrail &amp; 1-Tap UPI Squad Room across 5
+              Tier-1/Tier-2 campus clusters.
+            </p>
+          </div>
+          <div style="border-left: 4px solid #059669; padding-left: 10px">
+            <strong style="font-size: 12px">Months 3–6 • National Scale</strong>
+            <p style="font-size: 11px; color: #475569; margin-top: 2px">
+              Roll out across top 50+ colleges verified under Swiggy Student Rewards with automated
+              partner Flash-Slot bidding.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Pilot Cost &amp; Dependencies</h3>
+          <ul>
+            <li><strong>8-Wk Pilot Budget:</strong> ~₹4.5–₹6.0L (engineering sprint + campus ambassador activation; <strong>₹0 locker/hardware capex</strong>).</li>
+            <li><strong>Tech Dependency:</strong> Unified session token bridging Food, Dineout &amp; Instamart MCP + hostel-gate geofences.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Key Risks &amp; Guardrails</h3>
+          <ul>
+            <li><strong>Low Wave Fill:</strong> If batch &lt;3 orders at T-2 mins, auto-fallback to Instamart 10-min Dorm Pack or solo checkout.</li>
+            <li><strong>Dineout No-Shows:</strong> ₹20/head refundable micro-token locked inside the UPI Squad Split link.</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h3>North-Star Success KPIs</h3>
+          <ul>
+            <li><strong>Week 3–4 Retention:</strong> % active students post Day-18.</li>
+            <li><strong>Off-Peak Fill Lift:</strong> 2–5:30 PM Dineout utilization %.</li>
+            <li><strong>Delivery Cost / Order:</strong> Gate-Batch fulfillment reduction.</li>
+            <li><strong>Squad Lock Rate:</strong> % group intents settled &lt;60s.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Swiggy Food for Thought 2.0 • Swiggy CampusSync</span>
+        <span>Slide 5: Pilot Ready • Zero Hardware • Measurable KPIs</span>
+      </div>
+    </section>
+
+    <script>
+      let editOn = false;
+      function toggleEdit() {
+        editOn = !editOn;
+        document.querySelectorAll('.editable').forEach((el) => {
+          el.setAttribute('contenteditable', editOn ? 'true' : 'false');
+        });
+        document.getElementById('syncStatus').textContent = editOn
+          ? 'Inline Edit ON — click any orange-dashed number to edit, then Export PDF.'
+          : 'Inline Edit OFF.';
+      }
+
+      async function syncFromBackend() {
+        const status = document.getElementById('syncStatus');
+        try {
+          const res = await fetch('/api/state');
+          if (!res.ok) throw new Error('Not served from backend');
+          const data = await res.json();
+          const rs = data.researchStats;
+          if (!rs || !rs.totalResponses) throw new Error('No poll data');
+          const pct = (v) => Math.round((v / rs.totalResponses) * 100) + '%';
+          document.getElementById('stat-n').textContent = String(rs.totalResponses);
+          document.getElementById('stat-abandoned').textContent = pct(rs.abandonedDueToFees);
+          document.getElementById('stat-monthend').textContent = pct(rs.monthEndDrop);
+          document.getElementById('stat-dineout').textContent = pct(rs.preferOffPeakDineout);
+          document.getElementById('stat-batch').textContent = pct(rs.preferGateBatch);
+          status.textContent = `Synced live Campus Poll data (n = ${rs.totalResponses}).`;
+        } catch {
+          status.textContent =
+            'Open http://localhost:3001/deck while server runs to auto-sync live Campus Poll stats, or use Toggle Inline Edit.';
+        }
+      }
+    </script>
+  </body>
+</html>
